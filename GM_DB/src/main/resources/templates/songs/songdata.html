@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>楽曲詳細</title>
+</head>
+
+<body>
+	<h1>楽曲詳細</h1>
+
+	<p>ID: <span th:text="${song.song_id}"></span></p>
+	<p>曲名: <span th:text="${song.song_name}"></span></p>
+	<p>読み: <span th:text="${song.song_name_reading}"></span></p>
+	<p>リリース日: <span th:text="${song.release_day}"></span></p>
+
+
+
+	<h2>ユニット情報</h2>
+	<ul>
+		<li th:each="uc : ${songUnit}" th:text="${uc.unit.unit_name}"></li>
+	</ul>
+
+	<h2>クリエイター情報</h2>
+
+
+
+	<ul>
+		<li th:each="cr : ${creators}">
+			<a th:href="@{/creators/{id}(id=${cr.creator.creator_id})}"
+				th:text="${cr.creator.full_name + ' (' + cr.role.role_name + ')'}"></a>
+		</li>
+	</ul>
+
+	<iframe width="560" height="315" th:src="'https://www.youtube.com/embed/' + ${song.youtube_url} + '?autoplay=0'">
+	</iframe>
+
+
+
+
+
+
+
+
+	<p><a href="/songs">一覧に戻る</a></p>
+
+</body>
+
+</html>

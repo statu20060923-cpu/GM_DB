@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>クリエイター詳細</title>
+</head>
+
+<body>
+	<h1>クリエイター詳細</h1>
+
+	
+	<p>フルネーム: <span th:text="${creator.full_name}"></span></p>
+
+
+
+	
+	<ul>
+	  <li th:each="sc : ${songs}" 
+	      th:text="${sc.song.song_name} + ' (' + ${sc.role.role_name} + ')'">
+	  </li>
+	</ul>
+	
+
+
+	<p><a href="/creators">一覧に戻る</a></p>
+
+</body>
+
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>キャスト一覧</title>
+</head>
+
+<body>
+	<h1>キャスト一覧</h1>
+
+	<table border="1">
+		<thead>
+			<tr>
+
+				<th>フルネーム</th>
+
+			</tr>
+		</thead>
+		<tbody>
+			<!-- charactersList をループ -->
+			<tr th:each="c : ${castsList}">
+
+				<td>
+					<a th:href="@{/casts/{id}(id=${c.cast_id})}" th:text="${c.full_name}">フルネーム</a>
+				</td>
+
+			</tr>
+		</tbody>
+	</table>
+
+</body>
+
+</html>

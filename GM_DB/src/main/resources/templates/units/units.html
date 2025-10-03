@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>ユニット一覧</title>
+</head>
+
+<body>
+	<h1>ユニット一覧</h1>
+
+	
+
+
+<ul>
+    <li th:each="uc : ${unitsList}" th:text="${uc.unit.unit_name}"></li>
+</ul>
+
+
+	
+
+
+
+	<p><a href="/characters">一覧に戻る</a></p>
+
+</body>
+
+</html>

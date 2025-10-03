@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>キャスト詳細</title>
+</head>
+
+<body>
+	<h1>キャスト詳細</h1>
+
+	<p>フルネーム: <span th:text="${cast.full_name}"></span></p>
+	<p>フルネーム読み: <span th:text="${cast.full_name_reading}"></span></p>
+
+
+	<h2>担当キャラクター</h2>
+	<ul>
+		<li th:each="cc : ${charactersCasts}" th:if="${cc.character != null}">
+			<a th:href="@{/characters/{id}(id=${cc.character.character_id})}"
+				th:text="${cc.character.full_name}">キャラクター名</a>
+		</li>
+	</ul>
+
+
+
+	<a th:href="@{/casts}">一覧に戻る</a>
+</body>
+
+</html>

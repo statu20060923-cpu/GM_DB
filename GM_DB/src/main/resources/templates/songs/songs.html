@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>楽曲一覧</title>
+</head>
+
+<body>
+	<h1>楽曲一覧</h1>
+
+	<table border="1">
+		<thead>
+			<tr>
+
+				<th>曲名</th>
+				
+
+			</tr>
+		</thead>
+		<tbody>
+
+			<tr th:each="c : ${songsList}">
+
+				<td>
+					<a th:href="@{/songs/{id}(id=${c.song_id})}" th:text="${c.song_name}">曲名</a>
+				</td>
+
+
+			</tr>
+		</tbody>
+	</table>
+
+</body>
+
+</html>

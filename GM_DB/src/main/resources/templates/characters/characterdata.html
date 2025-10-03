@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>キャラクター詳細</title>
+</head>
+
+<body>
+	<h1>キャラクター詳細</h1>
+
+	<p>ID: <span th:text="${character.character_id}"></span></p>
+	<p>フルネーム: <span th:text="${character.full_name}"></span></p>
+	<p>ファミリーネーム: <span th:text="${character.family_name}"></span></p>
+	<p>ファーストネーム: <span th:text="${character.first_name}"></span></p>
+	
+
+
+<h2>ユニット情報</h2>
+<ul>
+    <li th:each="uc : ${uinitsCharacter}" th:text="${uc.unit.unit_name}"></li>
+</ul>
+
+<!--<h2>ユニット情報</h2>-->
+<!--<ul>-->
+<!--    <li th:each="uc : ${uinitsCharacter}">-->
+<!--        <a th:href="@{/songs/{id}(id=${uc.song.song_id})}" -->
+<!--           th:text="${uc.unit.unit_name}"></a>-->
+<!--    </li>-->
+<!--</ul>-->
+
+
+
+	<h2>キャスト情報</h2>
+	
+	<ul>
+	    <li th:each="cc : ${charactersCasts}" th:if="${cc.character != null}">
+	        <a th:href="@{/casts/{id}(id=${cc.cast.cast_id})}"
+	           th:text="${cc.cast.full_name}">キャラクター名</a>
+	    </li>
+	</ul>
+	
+	
+
+
+
+	<p><a href="/characters">一覧に戻る</a></p>
+
+</body>
+
+</html>
